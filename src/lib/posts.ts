@@ -51,13 +51,14 @@ export async function getPostData(id: string, locale: Locale = 'ko') {
 
   const enFilePath = path.join(enDirectory, `${id}.mdx`)
 
+  const contentLocale =
+    locale === 'en' && fs.existsSync(enFilePath) ? 'en' : 'ko'
   const targetFilePath =
-    locale === 'en' && fs.existsSync(enFilePath)
-      ? enFilePath
-      : path.join(koDirectory, `${id}.mdx`)
+    contentLocale === 'en' ? enFilePath : path.join(koDirectory, `${id}.mdx`)
 
   const { content, frontmatter } = await compilePostMdx<Omit<Post, 'id'>>(
     fs.readFileSync(targetFilePath, 'utf8'),
+    contentLocale,
   )
 
   return { id, content, ...frontmatter }

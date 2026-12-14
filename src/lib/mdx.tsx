@@ -6,22 +6,22 @@ import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import remarkUnwrapImages from 'remark-unwrap-images'
 
-import { ExternalLink } from '@/components/Atom'
+import { ExternalLink, InstagramQr } from '@/components/Atom'
+import { Locale } from '@/lib/translations'
 
 function MdxLink({ href = '', ...props }: ComponentProps<'a'>) {
   if (/^https?:\/\//.test(href)) return <ExternalLink href={href} {...props} />
   return <a href={href} {...props} />
 }
 
-const components = {
-  a: MdxLink,
-  ExternalLink,
-}
-
-export function compilePostMdx<TFrontmatter>(source: string) {
+export function compilePostMdx<TFrontmatter>(source: string, locale: Locale) {
   return compileMDX<TFrontmatter>({
     source,
-    components,
+    components: {
+      a: MdxLink,
+      ExternalLink,
+      InstagramQr: () => <InstagramQr locale={locale} />,
+    },
     options: {
       parseFrontmatter: true,
       mdxOptions: {

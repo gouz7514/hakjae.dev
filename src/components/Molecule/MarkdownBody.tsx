@@ -18,7 +18,7 @@ export function MarkdownBody({ children }: MarkdownBodyProps) {
 
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
     const { target } = event
-    if (!(target instanceof HTMLImageElement)) return
+    if (!(target instanceof HTMLImageElement) || target.closest('a')) return
 
     setImage({ src: target.currentSrc || target.src, alt: target.alt })
   }
@@ -26,7 +26,7 @@ export function MarkdownBody({ children }: MarkdownBodyProps) {
   return (
     <>
       <div
-        className="markdown-body [&_img]:cursor-zoom-in"
+        className="markdown-body [&_img]:cursor-zoom-in [&_a_img]:cursor-pointer"
         onClick={handleClick}
       >
         {children}
