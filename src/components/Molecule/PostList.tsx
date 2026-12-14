@@ -1,6 +1,7 @@
 import dayjs from 'dayjs'
 import Link from 'next/link'
 
+import { NewBadge } from '@/components/Atom'
 import { PostListItem } from '@/lib/series'
 import { Locale, localePath, t } from '@/lib/translations'
 
@@ -26,12 +27,15 @@ export function PostList({ items, locale }: PostListProps) {
         item.type === 'post' ? (
           <li key={item.post.id} className={`${rowClassName} py-2`}>
             <PostDate date={item.post.date} />
-            <Link
-              href={localePath(locale, `/post/${item.post.id}`)}
-              className="justify-self-start underline"
-            >
-              {item.post.title}
-            </Link>
+            <span className="justify-self-start">
+              <Link
+                href={localePath(locale, `/post/${item.post.id}`)}
+                className="underline"
+              >
+                {item.post.title}
+              </Link>
+              <NewBadge date={item.post.date} />
+            </span>
           </li>
         ) : (
           <li key={item.name}>
@@ -49,6 +53,7 @@ export function PostList({ items, locale }: PostListProps) {
                       ▾
                     </span>
                   </span>
+                  <NewBadge date={item.date} />
                 </span>
               </summary>
               <ul className="mb-2">
@@ -62,6 +67,7 @@ export function PostList({ items, locale }: PostListProps) {
                       >
                         {post.title}
                       </Link>
+                      <NewBadge date={post.date} />
                     </span>
                   </li>
                 ))}
