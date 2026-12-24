@@ -3,8 +3,8 @@ import { Locale, localePath } from './translations'
 import type { Metadata } from 'next'
 
 export const BASE_URL = 'https://hakjae.dev'
-export const SITE_TITLE = "Hakjae's Dev Blog"
-export const SITE_DESCRIPTION = 'Inspire, Record, Code'
+export const SITE_TITLE = 'hakjae.dev'
+export const SITE_DESCRIPTION = "hakjae's dev blog"
 
 interface PageMetadataOptions {
   locale: Locale

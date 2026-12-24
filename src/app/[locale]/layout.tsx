@@ -26,7 +26,7 @@ const setThemeMode = `
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: 'Hakjae Kim',
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   openGraph: {
     title: SITE_TITLE,
