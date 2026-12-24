@@ -1,4 +1,3 @@
 export * from './IconBack'
-export * from './IconInstagram'
+export * from './IconGithub'
 export * from './IconLinkedin'
-export * from './IconThreads'
