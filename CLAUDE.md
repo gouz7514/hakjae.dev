@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`hotdog-log` is Hakjae Kim's personal dev blog (https://hakjae.dev), deployed on Vercel. It's a Next.js 16 **App Router** site that renders bilingual (Korean/English) Markdown posts as statically generated pages.
+`hakjae.dev` is Hakjae Kim's personal dev blog (https://hakjae.dev), deployed on Vercel. It's a Next.js 16 **App Router** site that renders bilingual (Korean/English) Markdown posts as statically generated pages.
 
 ## Commands
 

@@ -1,4 +1,4 @@
-# hotdog-log
+# hakjae.dev
 
 ## ☄️ About Me
 - I love 🍔, 🎹, 🎥, 📚
