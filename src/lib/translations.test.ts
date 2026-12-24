@@ -27,7 +27,9 @@ describe('switchLocalePath', () => {
   it('내부 경로(/ko/...)가 들어와도 ko 접두사를 붙이지 않는다', () => {
     expect(switchLocalePath('/ko', 'en')).toBe('/en')
     expect(switchLocalePath('/ko/post', 'en')).toBe('/en/post')
-    expect(switchLocalePath('/ko/work/pinit', 'en')).toBe('/en/work/pinit')
+    expect(switchLocalePath('/ko/post/react-19', 'en')).toBe(
+      '/en/post/react-19',
+    )
   })
 
   it('영어 페이지에서 한국어 페이지로 이동한다', () => {

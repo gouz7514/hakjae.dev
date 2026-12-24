@@ -5,7 +5,6 @@ import matter from 'gray-matter'
 
 import { WorkItem } from '@/types/types'
 
-import directoryToHtml from './directoryToHtml'
 import { Locale } from './translations'
 
 const workDirectory = path.join(process.cwd(), 'src/content/work')
@@ -19,7 +18,7 @@ function getTargetDirectory(id: string, locale: Locale) {
     : koDirectory
 }
 
-export function getAllWorkIds() {
+function getAllWorkIds() {
   return fs
     .readdirSync(koDirectory)
     .filter(fileName => fileName.endsWith('.md'))
@@ -34,11 +33,4 @@ export function getAllWorkItems(locale: Locale = 'ko') {
       return { id, ...data } as WorkItem
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1))
-}
-
-export function getWorkItem(id: string, locale: Locale = 'ko') {
-  return directoryToHtml<Omit<WorkItem, 'id'>>(
-    getTargetDirectory(id, locale),
-    id,
-  )
 }

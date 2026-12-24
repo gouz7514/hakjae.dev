@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
     return [
       ['posts', 'post'],
       ['blog', 'post'],
-      ['portfolio', 'work'],
     ].flatMap(([from, to]) => [
       {
         source: `/${from}/:path*`,

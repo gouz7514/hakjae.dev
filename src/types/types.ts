@@ -11,9 +11,7 @@ export interface Post {
   series?: string
 }
 
-export const workCategories = ['web', 'app', 'etc'] as const
-
-export type WorkCategory = (typeof workCategories)[number]
+export type WorkCategory = 'web' | 'app' | 'etc'
 
 export interface WorkItem {
   id: string

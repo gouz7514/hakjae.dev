@@ -1,7 +1,6 @@
 export * from './DarkMode'
 export * from './LanguageToggler'
 export * from './MarkdownBody'
-export * from './Modal'
 export * from './PostList'
 export * from './PostNavigation'
 export * from './SeriesNavigation'
