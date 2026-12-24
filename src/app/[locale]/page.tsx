@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { ExternalLink } from '@/components/Atom'
 import { PostList } from '@/components/Molecule'
 import { ShowCase } from '@/components/Organism'
 import { pageMetadata } from '@/lib/metadata'
@@ -26,7 +27,11 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
   return (
     <main className="page-container mb-10 text-[0.9rem] sm:text-base">
       <p className="mb-8 text-[1.1rem] whitespace-pre-line">
-        {t(locale, 'home.intro')}
+        {t(locale, 'home.introBeforeCompany')}
+        <ExternalLink href="https://www.inpock.co.kr/" className="underline">
+          {t(locale, 'home.company')}
+        </ExternalLink>
+        {t(locale, 'home.introAfterCompany')}
       </p>
       <h2 className="mb-4 text-[1.25rem]">{t(locale, 'home.posts')}</h2>
       <PostList items={recentPosts} locale={locale} />

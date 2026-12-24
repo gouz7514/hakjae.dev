@@ -1,6 +1,8 @@
 {
   "home": {
-    "intro": "Trying out whatever I want to do.\nHello Real World!",
+    "introBeforeCompany": "I'm Hakjae Kim, creating greater value for both users and teams.\nAt ",
+    "company": "ABZ",
+    "introAfterCompany": ", I built a variety of web services for creators and brands.",
     "posts": "I wrote",
     "works": "I made"
   },

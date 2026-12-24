@@ -1,6 +1,8 @@
 {
   "home": {
-    "intro": "하고 싶은 걸 마음껏 해보려해요.\nHello Real World!",
+    "introBeforeCompany": "사용자와 팀 모두에게 더 큰 가치를 만드는 김학재입니다.\n",
+    "company": "에이비제트",
+    "introAfterCompany": "에서 크리에이터와 브랜드를 위한 다양한 웹 서비스를 개발했습니다.",
     "posts": "썼어요",
     "works": "만들었어요"
   },
